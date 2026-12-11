@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<title>Guess the word</title>
+<body style="background-image: url( {{url_for('static',filename='bg.jpg')}} );background-size:cover;background-position:center;background-repeat:no-repeat; background-attachment:fixed">
+
+<h2 ALIGN="center" style="color:darkorange">GUESS THE WORD OR HANGMAN</h2>
+
+<!--<form method="GET" action="{{ url_for('home',view_chosen=view_chosen,your_hint=your_hint)}}" >-->
+    <!--<h2 align="center">Hints: {{your_hint}}</h2>-->
+<!--</form>-->
+
+<form method="POST" action="{{ url_for('home',tryagain=tryagain,already_in=already_in,view_chosen=view_chosen,your_hint=your_hint,correct_answer=correct_answer,gameover=gameover,wrong_ans=wrong_ans,correct_ans=correct_ans,finished=finished,display_hangman=display_hangman) }}">
+
+    {% if not gameover %}
+    <h2 align="center">Hints: {{your_hint}}</h2>
+    {% else %}
+    <h2 align="center" style="color:green">Correct answer is: {{correct_answer}}</h2>
+    {% endif %}
+
+
+    <center>
+        {% if not gameover and not finished %}
+    <input type="text" name="answer" size="5" maxlength="1" style="text-transform:lowercase;" pattern="[a-z]" required>
+    <input type="submit" name="Submit">
+        {% endif  %}
+
+    <br><br>
+        {% if not wrong_ans and not correct_ans and not already_in and not tryagain and not finished and not gameover %}
+    <center>
+    <a href="{{'change'}}">CHANGE</a>
+    </center>
+        {% endif %}
+
+    <h2 style="color:red">{{wrong_ans}}</h2>
+    <h2 style="color:green">{{correct_ans}}</h2>
+    <h2 style="color:red">{{already_in}}</h2>
+    </center>
+</form>
+
+<h2 style="color:purple" align="center">HANGMAN</h2>
+<h1 style="color:brown" align="center"><pre>{{ display_hangman }}</pre></h1>
+
+<center>
+    {% if gameover %}
+    <h2 style="color:red">{{gameover}}</h2>
+    {% elif finished %}
+    <h2 style="color:green">{{finished}}</h2>
+    {% endif %}
+</center>
+
+{% if finished or gameover %}
+<center>
+<a href="{{'reset'}}">TRY AGAIN</a>
+</center>
+{% endif %}
+
+</body>
+</html>
